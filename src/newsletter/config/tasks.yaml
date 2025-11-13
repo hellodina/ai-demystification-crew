@@ -1,0 +1,48 @@
+# src/newsletter/config/tasks.yaml
+# This file defines the workflow for our "Demystification" crew.
+
+prototype_task:
+  description: >
+    1. Research the provided {topic}.
+    2. Based on your research, generate a unique and complex "creative prototype." 
+       This could be an advanced prompt for an image generator, a short script 
+       for a synthetic video, or a complex piece of generative copy.
+    3. Your final output must be this creative prototype AND a brief explanation 
+       of your methodology and creative choices.
+  expected_output: >
+    A creative prototype (e.g., a complex prompt, a script) and a summary 
+    of the methodology.
+  agent: ai_creative_technologist
+
+demystify_task:
+  description: >
+    Take the 'creative prototype' and 'methodology' from the previous step. 
+    Write a compelling, easy-to-understand blog post (newsletter format) 
+    that "demystifies" this prototype. 
+    
+    The post must:
+    1. Introduce the creative piece.
+    2. Break down the technical details, prompts, and creative process in an 
+       engaging, educational way (like a "playbook").
+    3. Target an audience of "AI enthusiasts" as specified in the job description.
+  expected_output: >
+    A well-written, engaging blog post (in Markdown format) that explains 
+    the technical process behind the creative prototype.
+  agent: ai_content_educator
+  context:
+    - prototype_task
+
+promote_task:
+  description: >
+    Take the blog post from the previous step. 
+    Create a short, compelling social media post for X (Twitter) to promote it. 
+    
+    The post must:
+    1. Be tailored for the "AI enthusiast community."
+    2. Include 2-3 relevant technical hashtags based on the {topic}.
+  expected_output: >
+    A short social media post (for X/Twitter) with relevant hashtags, 
+    promoting the blog post.
+  agent: ai_social_strategist
+  context:
+    - demystify_task
